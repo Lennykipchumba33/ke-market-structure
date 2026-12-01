@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from ke_market.analysis import SEED, _model_head, _n_for_half, build, markdown
+from ke_market.analysis import SEED, HeadModel, _model_head, _n_for_half, build, markdown
 from ke_market.cli import main
 from ke_market.load import PhotoCluster, load_audit, load_clusters, load_counters
 from ke_market.stats import gini, hhi, share_ci
@@ -103,8 +103,10 @@ def test_the_threshold_is_where_the_report_says_it_is():
 def test_the_reconstruction_reproduces_the_published_counters():
     c = load_counters()
     active = c.agencies_captured - c.zero_listings
-    per_agency = _model_head(c.agencies_captured, active, c.total_listings,
-                             c.top10_share, c.top40_share, SEED)
+    per_agency = _model_head(
+        HeadModel(c.agencies_captured, active, c.total_listings, c.top10_share, c.top40_share),
+        SEED,
+    )
     assert len(per_agency) == c.agencies_captured
     assert sum(1 for v in per_agency if v > 0) == active
     assert sum(per_agency) == pytest.approx(c.total_listings, rel=0.01)

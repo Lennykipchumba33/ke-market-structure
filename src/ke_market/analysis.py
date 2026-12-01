@@ -169,7 +169,18 @@ class Market:
     notes: list[str] = field(default_factory=list)
 
 
-def _model_head(agencies: int, active: int, listings: int, top10: float, top40: float, seed: int):
+@dataclass(frozen=True)
+class HeadModel:
+    """The published counters the reconstruction is built from, in one object."""
+
+    agencies: int
+    active: int
+    listings: int
+    top10: float
+    top40: float
+
+
+def _model_head(model: HeadModel, seed: int):
     """Reconstruct a per-agency listing distribution from the published counters.
 
     The full 156,709-row set is not public, so the distribution is *modelled*: the
@@ -180,6 +191,8 @@ def _model_head(agencies: int, active: int, listings: int, top10: float, top40: 
     measurement. The bootstrap resamples agencies from it, so the intervals
     describe the uncertainty of the model, not of the platform.
     """
+    agencies, active, listings = model.agencies, model.active, model.listings
+    top10, top40 = model.top10, model.top40
     rng = random.Random(seed)
     dormant = max(0, agencies - active)
     # Head: ranks 1..40, sized so the cumulative shares hit the published top-10
@@ -220,11 +233,13 @@ def build(seed: int = SEED) -> Market:
     clusters = load_clusters()
 
     per_agency = _model_head(
-        counters.agencies_captured,
-        counters.agencies_captured - counters.zero_listings,
-        counters.total_listings,
-        counters.top10_share,
-        counters.top40_share,
+        HeadModel(
+            agencies=counters.agencies_captured,
+            active=counters.agencies_captured - counters.zero_listings,
+            listings=counters.total_listings,
+            top10=counters.top10_share,
+            top40=counters.top40_share,
+        ),
         seed,
     )
     top10_ci = share_ci(
