@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests
+      - name: Test
+        run: pytest
+      # The published findings are the deliverable, so CI regenerates them from the
+      # data and fails if the committed copy has drifted.
+      - name: Findings match the data
+        run: python -m ke_market.cli report --check
+
+  summarise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Summary
+        run: |
+          python -m ke_market.cli json > summary.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("summary.json"))
+          print(f"### Nairobi listed market — {d['agencies_captured']} agencies, "
+                f"{d['listings']:,} listings\n")
+          print(f"- top 10 hold **{d['top10_share']*100:.1f}%** "
+                f"[{d['top10_ci'][0]*100:.1f}, {d['top10_ci'][1]*100:.1f}]; "
+                f"top 40 hold {d['top40_share']*100:.1f}%")
+          print(f"- **{d['dormant']} agencies have no live listing** "
+                f"({d['dormant_ci'][0]*100:.1f}-{d['dormant_ci'][1]*100:.1f}%)")
+          print(f"- HHI over the {d['agencies_active']} active agencies: {d['hhi']:.3f}; "
+                f"Gini {d['gini']:.2f}")
+          print(f"- top-100 agencies with an About blurb: **{d['top100_with_about']}**")
+          print(f"- {d['implausible_clusters']} photo clusters with an inexplicable "
+                f"price spread ({d['implausible_listings']} listings)")
+          PY

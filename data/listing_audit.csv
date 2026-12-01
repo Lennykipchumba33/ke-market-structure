@@ -1,0 +1,23 @@
+agency,listings_sampled,distinct_photos,extra_listings_reusing_a_photo,pct_reuse,no_price_count,top_area,top_area_share
+Jigatimu,126,63,63,50%,0,Westlands,52%
+Petersons,126,52,74,59%,0,Lavington,57%
+Spacetech,126,106,20,16%,4,Diani,13%
+KenyaRealHomes,126,115,11,9%,0,Westlands,17%
+Peaceful,117,111,6,5%,0,Kileleshwa,17%
+
+photo_cluster_price_spread,agency,listings,min_price,max_price,spread_pct,area,property_type
+,Spacetech,5,3500000,65000000,1757%,Malindi,Vacant Land / Plot
+,Spacetech,2,35000000,350000000,900%,Westlands,Vacant Land / Plot
+,Spacetech,2,70000000,300000000,329%,Westlands,Vacant Land / Plot
+,Jigatimu,8,4400000,17000000,286%,Kileleshwa,2 Bedroom Apartment / Flat
+,Spacetech,4,15000000,50000000,233%,Vipingo,Vacant Land / Plot
+,Jigatimu,3,5000000,16000000,220%,Kileleshwa,1 Bedroom Apartment / Flat
+,Jigatimu,5,7000000,16000000,129%,Kileleshwa,3 Bedroom Apartment / Flat
+,Jigatimu,5,5000000,9600000,92%,Riverside,1 Bedroom Apartment / Flat
+,Spacetech,3,250000000,450000000,80%,Diani,Vacant Land / Plot
+,Petersons,6,7600000,13600000,79%,Lavington,3 Bedroom Apartment / Flat
+,Spacetech,2,45000000,70000000,56%,Watamu,Vacant Land / Plot
+,Spacetech,2,85000000,120000000,41%,Kitisuru,Vacant Land / Plot
+,Jigatimu,2,13200000,18400000,39%,Riverside,3 Bedroom Apartment / Flat
+,Jigatimu,3,24600000,33600000,37%,Westlands,4 Bedroom Apartment / Flat
+,Jigatimu,5,18500000,25000000,35%,Westlands,4 Bedroom Apartment / Flat

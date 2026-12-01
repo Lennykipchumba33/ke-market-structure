@@ -1,0 +1,16 @@
+metric,value,source
+Nairobi agencies listed on Property24,453,property24.co.ke/estate-agencies-in-nairobi-c1890
+agencies captured (pagination cap),440,scrape 22 pages x 20
+total live listings across them,156709,sum of profile counters
+median listings per agency,2,computed
+agencies with 0 live listings,205,computed
+agencies with 1-9 listings,49,computed
+agencies with >=100 listings,106,computed
+agencies with >=1000 listings,39,computed
+top 10 share of listings,50.8%,computed
+top 40 share of listings,86.7%,computed
+agencies with an About blurb,205,computed from listing pages
+blurbs with WhatsApp mentioned,1,computed
+blurbs with any URL,4,computed
+blurbs with a phone number,7,computed
+top-100 agencies with an About blurb,0,computed
