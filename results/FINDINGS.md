@@ -27,7 +27,7 @@ Gini of 0.88 is high for a different reason again: half the agencies hold nothin
 
 | Agencies | Share |
 |---|---|
-| 0 live listings | 205 (46.6%, 95% CI [42.0%, 51.4%]) |
+| 0 live listings | 205 (46.6%, 95% CI [41.8%, 51.1%]) |
 | 1–9 live listings | 49 (11.1%) |
 | ≥100 live listings | 106 (24.1%) |
 | ≥1,000 live listings | 39 (8.9%) |
